@@ -109,7 +109,8 @@ class Helpers {
         $testParamValues = array_values($testParams);
         foreach ($testParamValues as $value) {
             // whole string anchored left and right, allow any char except "'`
-            if (!preg_match("/^[^\"'`]*$/", $value)) {
+            // preg_match() on an array returned false on PHP 7.4; PHP 8 throws a TypeError.
+            if (is_array($value) || !preg_match("/^[^\"'`]*$/", (string) $value)) {
             echo '<error>Unsuported chracter in value: ' . $value . '</error>';
             die();
             }
