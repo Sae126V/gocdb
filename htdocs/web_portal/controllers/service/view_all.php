@@ -29,19 +29,19 @@ function drawSEs(){
        $startRecord = $_GET['record'];
     }
     $searchTerm = "";
-    if(!empty($_GET['searchTerm'])) {
+    if(!empty($_GET['searchTerm']) && is_string($_GET['searchTerm'])) {
        $searchTerm = $_GET['searchTerm'];
     }
     $serviceType = "";
-    if(isset($_GET['serviceType'])) {
+    if(isset($_GET['serviceType']) && is_string($_GET['serviceType'])) {
        $serviceType = $_GET['serviceType'];
     }
     $production = "";
-    if(isset($_GET['production'])) {
+    if(isset($_GET['production']) && is_string($_GET['production'])) {
         $production = $_GET['production'];
     }
     $monitored = "";
-    if(isset($_GET['monitored'])) {
+    if(isset($_GET['monitored']) && is_string($_GET['monitored'])) {
         $monitored = $_GET['monitored'];
     }
     $scopeMatch = "";

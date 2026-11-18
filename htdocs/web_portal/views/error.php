@@ -3,7 +3,7 @@
     <br />
     <?php
 
-    if(strpos($params, 'DOCSVN.SERV_KEYPAIRS') || strpos($params, 'DOCSVN.SITE_KEYPAIRS')){
+    if(is_string($params) && (strpos($params, 'DOCSVN.SERV_KEYPAIRS') || strpos($params, 'DOCSVN.SITE_KEYPAIRS'))){
         echo "A key value pair already exists with this keyname and keyvalue.";
     }else{
         xecho($params);

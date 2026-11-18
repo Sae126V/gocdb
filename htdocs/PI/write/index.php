@@ -41,7 +41,7 @@ $requestMethod = $_SERVER['REQUEST_METHOD'];
 #Base URL
 #If the request isn't set then no url parameters have been used. passing null,
 #rather than throwing an exception here, will give a properly formatted error
-if (isset($_REQUEST['request'])) {
+if (isset($_REQUEST['request']) && is_string($_REQUEST['request'])) {
     #Note that apache will collapse multiple /'s into a single /
     $baseUrl = $_REQUEST['request'];
 }

@@ -87,7 +87,7 @@ function submit(\User $user = null) {
     $confirmed = $_POST['CONFIRMED'];
     if($confirmed == true){
         //Downtime is confirmed, submit it
-        $downtimeInfo = json_decode($_POST['newValues'], TRUE);
+        $downtimeInfo = is_array($_POST['newValues']) ? null : json_decode($_POST['newValues'], TRUE);
 
         $serv = \Factory::getDowntimeService();
         $dt = $serv->getDowntime($downtimeInfo['DOWNTIME']['EXISTINGID']);

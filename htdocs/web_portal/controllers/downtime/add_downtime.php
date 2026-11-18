@@ -73,7 +73,7 @@ function submit(\User $user = null) {
     if($confirmed == true){
         //Downtime is confirmed, submit it
         //$downtimeInfo = unserialize($_REQUEST['newValues']);  // didn't cater for UTF-8 chars
-        $downtimeInfo = json_decode($_POST['newValues'], TRUE);
+        $downtimeInfo = is_array($_POST['newValues']) ? null : json_decode($_POST['newValues'], TRUE);
         $serv = \Factory::getDowntimeService();
 
         $params['dt'] = $serv->addDowntime($downtimeInfo, $user);

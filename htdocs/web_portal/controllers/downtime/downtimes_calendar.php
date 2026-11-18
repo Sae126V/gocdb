@@ -32,10 +32,10 @@ function getDowntimesAsJSON()
 
     //If the filter params are specified in the request, add them to the filter param array
     if (isset($_GET["start"]))
-        $windowStart = date("Y-m-d", strtotime($_GET["start"]));
+        $windowStart = date("Y-m-d", strtotime(is_array($_GET["start"]) ? '' : $_GET["start"]));
 
     if (isset($_GET["end"]))
-        $windowEnd = date("Y-m-d", strtotime($_GET["end"]));
+        $windowEnd = date("Y-m-d", strtotime(is_array($_GET["end"]) ? '' : $_GET["end"]));
 
     if (!empty($_GET["classification"]))
         $filterParams['classification'] = $_GET["classification"];
@@ -217,7 +217,7 @@ function view()
 
     $selectedScopes = array();
     if (!empty($_GET['scope'])) {
-        $selectedScopes = explode(',', $_GET['scope']);
+        $selectedScopes = is_array($_GET['scope']) ? array() : explode(',', $_GET['scope']);
     } else {
         if (\Factory::getConfigService()->getDefaultFilterByScope()) {
             $selectedScopes[] = \Factory::getConfigService()->getDefaultScopeName();
@@ -231,7 +231,7 @@ function view()
 
     $selectedSites = array();
     if (!empty($_GET['site'])) {
-        $selectedSites = explode(',', $_GET['site']);
+        $selectedSites = is_array($_GET['site']) ? array() : explode(',', $_GET['site']);
     }
 
     $selectedServiceTypes = array();
@@ -241,7 +241,7 @@ function view()
 
     $selectedNGIs = array();
     if (!empty($_GET['ngi'])) {
-        $selectedNGIs = explode(',', $_GET['ngi']);
+        $selectedNGIs = is_array($_GET['ngi']) ? array() : explode(',', $_GET['ngi']);
     }
 
     $severity = "ALL";
@@ -272,7 +272,7 @@ function view()
     $date = date("Y-m-d");
 
     if (!empty($_GET['date'])) {
-        $date = date("Y-m-d", strtotime($_GET['date']));
+        $date = date("Y-m-d", strtotime(is_array($_GET['date']) ? '' : $_GET['date']));
     }
 
     $view = "basicWeek";
