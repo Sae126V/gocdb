@@ -354,7 +354,7 @@ class GetDowntimeToBroadcast implements IPIQuery, IPIQueryPageable, IPIQueryRend
                         $xmlEndpoint->addChild ( 'ID', $endpoint->getId());
                         $xmlEndpoint->addChild ( 'NAME', $endpoint->getName());
                         // Extensions?
-                        $xmlEndpoint->addChild ( 'URL', htmlspecialchars($endpoint->getUrl()));
+                        $xmlEndpoint->addChild ( 'URL', htmlspecialchars($endpoint->getUrl(), ENT_COMPAT));
                         $xmlEndpoint->addChild ( 'INTERFACENAME', $endpoint->getInterfaceName());
                         if ($endpoint->getMonitored()) {
                             $mon = "Y";

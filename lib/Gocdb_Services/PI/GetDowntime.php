@@ -739,7 +739,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
                             $xmlEndpoint->addChild('ID', $endpoint->getId());
                             $xmlEndpoint->addChild('NAME', $endpoint->getName());
                             // Extensions?
-                            $xmlEndpoint->addChild('URL', htmlspecialchars($endpoint->getUrl()));
+                            $xmlEndpoint->addChild('URL', htmlspecialchars($endpoint->getUrl(), ENT_COMPAT));
                             $xmlEndpoint->addChild('INTERFACENAME', $endpoint->getInterfaceName());
                             if ($endpoint->getMonitored()) {
                                 $mon = "Y";
@@ -807,7 +807,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
                             $xmlEndpoint->addChild('ID', $endpoint->getId());
                             $xmlEndpoint->addChild('NAME', $endpoint->getName());
                             // Extensions?
-                            $xmlEndpoint->addChild('URL', htmlspecialchars($endpoint->getUrl()));
+                            $xmlEndpoint->addChild('URL', htmlspecialchars($endpoint->getUrl(), ENT_COMPAT));
                             $xmlEndpoint->addChild('INTERFACENAME', $endpoint->getInterfaceName());
                             if ($endpoint->getMonitored()) {
                                 $mon = "Y";
@@ -872,7 +872,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
             foreach ($orderedServices as $service) {
                 $xmlService = $xmlImpactedSE->addChild('SERVICE');
                 $helpers->addIfNotEmpty($xmlService, 'PRIMARY_KEY', $service['id'] . 'G0');
-                $helpers->addIfNotEmpty($xmlService, 'HOSTNAME', htmlspecialchars($service ['hostName']));
+                $helpers->addIfNotEmpty($xmlService, 'HOSTNAME', htmlspecialchars($service ['hostName'], ENT_COMPAT));
                 $helpers->addIfNotEmpty($xmlService, 'SERVICE_TYPE', $service ['serviceType'] ['name']);
                 // maybe rename ENDPOINT to SE_ENDPOINT (for rendering mep)
                 $helpers->addIfNotEmpty($xmlService, 'ENDPOINT', $service['hostName'] . $service['serviceType'] ['name']);
@@ -903,7 +903,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
                             $xmlEndpoint->addChild('ID', $dtEndpoint['id']);
                             $xmlEndpoint->addChild('NAME', $dtEndpoint['name']);
                             // Extensions?
-                            $xmlEndpoint->addChild('URL', htmlspecialchars($dtEndpoint['url']));
+                            $xmlEndpoint->addChild('URL', htmlspecialchars($dtEndpoint['url'], ENT_COMPAT));
                             $xmlEndpoint->addChild('INTERFACENAME', $dtEndpoint['interfaceName']);
                             if ($dtEndpoint['monitored']) {
                                 $mon = "Y";
@@ -948,7 +948,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
                 // <DOWNTIME> element and attributes end
                 // Nested elements
                 $helpers->addIfNotEmpty($xmlDowntime, 'PRIMARY_KEY', $downtimeArray ['primaryKey']);
-                $helpers->addIfNotEmpty($xmlDowntime, 'HOSTNAME', htmlspecialchars($service ['hostName']));
+                $helpers->addIfNotEmpty($xmlDowntime, 'HOSTNAME', htmlspecialchars($service ['hostName'], ENT_COMPAT));
                 $helpers->addIfNotEmpty($xmlDowntime, 'SERVICE_TYPE', $service ['serviceType']['name']);
                 // maybe rename ENDPOINT to SE_ENDPOINT (for rendering mep)
                 $helpers->addIfNotEmpty($xmlDowntime, 'ENDPOINT', $service ['hostName'] . $service ['serviceType']['name']);
@@ -988,7 +988,7 @@ class GetDowntime implements IPIQuery, IPIQueryPageable, IPIQueryRenderable
                             $xmlEndpoint->addChild('ID', $dtEndpoint['id']);
                             $xmlEndpoint->addChild('NAME', $dtEndpoint['name']);
                             // Extensions ?
-                            $xmlEndpoint->addChild('URL', htmlspecialchars($dtEndpoint['url']));
+                            $xmlEndpoint->addChild('URL', htmlspecialchars($dtEndpoint['url'], ENT_COMPAT));
                             $xmlEndpoint->addChild('INTERFACENAME', $dtEndpoint['interfaceName']);
                             if ($dtEndpoint['monitored']) {
                                 $mon = "Y";

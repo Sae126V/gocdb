@@ -317,16 +317,16 @@ class GetSite implements IPIQuery, IPIQueryPageable, IPIQueryRenderable {
             $xmlSite->addAttribute('NAME', $site->getShortName());
             $helpers->addIfNotEmpty($xmlSite, 'PRIMARY_KEY', $site->getPrimaryKey());
             $helpers->addIfNotEmpty($xmlSite, 'SHORT_NAME', $site->getShortName());
-            $helpers->addIfNotEmpty($xmlSite, 'OFFICIAL_NAME', htmlspecialchars($site->getOfficialName()));
-            $helpers->addIfNotEmpty($xmlSite, 'SITE_DESCRIPTION', htmlspecialchars($site->getDescription()));
+            $helpers->addIfNotEmpty($xmlSite, 'OFFICIAL_NAME', htmlspecialchars($site->getOfficialName(), ENT_COMPAT));
+            $helpers->addIfNotEmpty($xmlSite, 'SITE_DESCRIPTION', htmlspecialchars($site->getDescription(), ENT_COMPAT));
             $portalUrl = $this->portalContextUrl.'/index.php?Page_Type=Site&id=' . $site->getId();
             $portalUrl = htmlspecialchars($portalUrl);
             $helpers->addIfNotEmpty($xmlSite, 'GOCDB_PORTAL_URL', $portalUrl);
-            $helpers->addIfNotEmpty($xmlSite, 'HOME_URL', htmlspecialchars($site->getHomeUrl()));
+            $helpers->addIfNotEmpty($xmlSite, 'HOME_URL', htmlspecialchars($site->getHomeUrl(), ENT_COMPAT));
             $helpers->addIfNotEmpty($xmlSite, 'CONTACT_EMAIL', $site->getEmail());
             $helpers->addIfNotEmpty($xmlSite, 'CONTACT_TEL', $site->getTelephone());
             $helpers->addIfNotEmpty($xmlSite, 'ALARM_EMAIL', $site->getAlarmEmail());
-            $helpers->addIfNotEmpty($xmlSite, 'GIIS_URL', htmlspecialchars($site->getGiisUrl()));
+            $helpers->addIfNotEmpty($xmlSite, 'GIIS_URL', htmlspecialchars($site->getGiisUrl(), ENT_COMPAT));
             // Tier is an optional parameter
             if ($site->getTier() != null) {
                 $helpers->addIfNotEmpty($xmlSite, 'TIER', $site->getTier()->getName());
