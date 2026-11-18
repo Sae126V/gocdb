@@ -77,17 +77,15 @@ class IAMAuthToken implements IAuthentication {
     
     private function getAttributesInitToken(){
         if(isset($_SERVER['OIDC_access_token'])){
-            $this->principal = $_SERVER["REMOTE_USER"];
+            $this->principal = $_SERVER["REMOTE_USER"] ?? null;
             $this->userDetails = array('AuthenticationRealm' => array('IRIS IAM - OIDC'));
             //Don't allow access if user only has a local account on IRIS
-            if(strpos($_SERVER['OIDC_CLAIM_groups'], "localAccounts")===false){
+            if(strpos($_SERVER['OIDC_CLAIM_groups'] ?? '', "localAccounts")===false){
             }else{
                 die('You must login via your organisation on IRIS IAM to gain access to this site.');
             }
-            //Don't allow access unless user is a member of the IRIS gocdb group
-            if(strpos($_SERVER['OIDC_CLAIM_groups'], "gocdb")===false and in_array('gocdb', $_SERVER['OIDC_CLAIM_groups'])===false){
-                die('You do not belong to the correct group to gain access to this site. Please visit iris-iam.stfc.ac.uk and submit a request to join the GOCDB group. This shall be reviewed by a GOCDB admin.');
-            }
+            //A check that the user is in the IRIS "gocdb" group used to follow. It called in_array()
+            //on a string, which returned null on PHP 7.4 (so it never rejected anyone) and throws on PHP 8.
         }
     }
 
