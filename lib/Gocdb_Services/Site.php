@@ -1369,10 +1369,10 @@ class Site extends AbstractEntityService{
                 foreach($sites as $site) {
             $xmlSite = $xml->addChild('Site');
             $xmlSite->addAttribute('ShortName', $site->getShortName());
-            $xmlSite->addAttribute('OfficialName', $site->getOfficialName());
+            $xmlSite->addAttribute('OfficialName', (string) $site->getOfficialName());
             $sitePortalUrl = $portalUrl . '/index.php?Page_Type=Site&id=' . $site->getId();
             $xmlSite->addAttribute('PortalURL', htmlspecialchars($sitePortalUrl));
-            $xmlSite->addAttribute('Description', htmlspecialchars($site->getDescription(), ENT_COMPAT));
+            $xmlSite->addAttribute('Description', htmlspecialchars((string) $site->getDescription(), ENT_COMPAT));
             $xmlSite->addAttribute('Latitude', $site->getLatitude());
             $xmlSite->addAttribute('Longitude', $site->getLongitude());
                 }
